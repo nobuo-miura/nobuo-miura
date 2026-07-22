@@ -1,0 +1,23 @@
+name: Update stats cards
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 毎日 03:17 (JST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-cards
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: nobuo-miura/commit-telemetry@v1
+        with:
+          cards: monthly,activity,languages
+          accent: "monthly=#4aa8ff"
+          token: ${{ secrets.STATS_TOKEN }}
